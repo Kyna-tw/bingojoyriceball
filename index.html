@@ -51,9 +51,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--orange)}
 .tot small{display:block;font-size:12px;opacity:.8}
 .tot strong{font-size:22px;color:#FFD9A0}
 #submit{background:var(--orange);color:#fff;border:0;border-radius:999px;padding:12px 24px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;letter-spacing:.1em}
-#submit:disabled{opacity:.6}
-.submit2{display:block;width:100%;background:var(--orange);color:#fff;border:0;border-radius:999px;padding:14px;font:inherit;font-size:17px;font-weight:700;letter-spacing:.2em;cursor:pointer;margin-top:8px}
-#done{position:fixed;inset:0;z-index:50;background:rgba(75,46,30,.6);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px}
+#submit:disabled{opacity:.6}#done{position:fixed;inset:0;z-index:50;background:rgba(75,46,30,.6);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px}
 #done.show{display:flex}
 .ticket{background:var(--card);width:100%;max-width:420px;border-radius:14px;padding:24px 20px;border-top:8px solid var(--orange)}
 .ticket h3{text-align:center;font-size:24px;letter-spacing:.2em}
@@ -97,9 +95,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--orange)}
   <div class="field"><label>預計取貨／到貨日期 <b>*</b></label>
     <p class="intro" style="margin-bottom:8px">營業日中午12:00~晚上9:00都能取貨，每週三店休。宅配訂單為了能在冬至前順利送達，12/16為最後接單日。</p>
     <input id="pdate" type="date"></div>
-  <div class="field"><label>備註（選填）</label><textarea id="memo" rows="2" placeholder="例如：希望到貨時段、自取預計時間等"></textarea></div>
-  <button type="button" id="submit2" class="submit2">送出訂單</button>
-</section>
+  <div class="field"><label>備註（選填）</label><textarea id="memo" rows="2" placeholder="例如：希望到貨時段、自取預計時間等"></textarea></div></section>
 
 <div id="bar"><div class="in">
   <div id="sum"></div>
@@ -204,10 +200,7 @@ function render(){
     || "";
   if(!L.length) $("sum").innerHTML = "<div>尚未選購任何商品</div>";
 }
-$("toggle").onclick = () => $("bar").classList.toggle("open");
-// 表單最下方的送出按鈕，與下方固定列的按鈕作用相同（避免固定列的按鈕被外部浮動元件擋住）
-$("submit2").onclick = () => $("submit").click();
-$("ship").onchange = () => {
+$("toggle").onclick = () => $("bar").classList.toggle("open");$("ship").onchange = () => {
   const isHome = $("ship").value === "home";
   $("addrBox").style.display = isHome ? "block" : "none";
   if(!isHome) $("addr").classList.remove("err");
