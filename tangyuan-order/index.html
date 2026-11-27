@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>老喬冰菓室‧冬至湯圓｜訂購單</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF5E8; --card:#FFFDF7; --line:#E9DCC3;
+  --brown:#4B2E1E; --brown2:#7A5A44; --orange:#E2862B; --orange-d:#C46C14; --soft:#FCE9CF;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--brown);font-family:"Noto Serif TC","PingFang TC","Microsoft JhengHei",serif;line-height:1.7;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto}
+header{padding:44px 24px 26px;text-align:center;border-bottom:2px dashed var(--line)}
+header h1{font-size:22px;letter-spacing:.08em;font-weight:700}
+header p{margin-top:10px;color:var(--brown2);font-size:14px}
+.seal{display:inline-block;margin-top:14px;border:2px solid var(--orange);color:var(--orange-d);padding:2px 12px;border-radius:4px;font-size:13px;letter-spacing:.2em;transform:rotate(-3deg)}
+section{padding:26px 18px 4px}
+h2{font-size:20px;letter-spacing:.1em;margin-bottom:4px}
+.intro{font-size:13.5px;color:var(--brown2);margin-bottom:12px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.cat .spec{font-size:12.5px;color:var(--orange-d);margin-bottom:8px}
+.cat img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:12px;background:var(--soft)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px dotted var(--line)}
+.row:first-of-type{border-top:0}
+.name{font-size:15.5px;font-weight:500}
+.name small{display:block;color:var(--brown2);font-size:12px;font-weight:400}
+.price{font-size:14px;color:var(--orange-d)}
+.step{display:flex;align-items:center;gap:2px;flex-shrink:0}
+.step button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--orange);background:#fff;color:var(--orange-d);font-size:20px;line-height:1;cursor:pointer;font-family:inherit}
+.step button:active{background:var(--soft)}
+.step span{min-width:30px;text-align:center;font-size:17px}
+.row.on .name{color:var(--orange-d)}
+.field{margin-bottom:14px}
+label{display:block;font-size:14px;margin-bottom:4px}
+label b{color:#B3361F}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--brown)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--orange)}
+.err{border-color:#B3361F!important}
+.note{font-size:12.5px;color:var(--brown2);margin-top:4px}
+#addrBox{display:none}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--brown);color:#FBF5E8;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(75,46,30,.25)}
+#bar .in{max-width:560px;margin:0 auto}
+#sum{font-size:13px;max-height:0;overflow:hidden;transition:max-height .25s;color:#F3DFC0}
+#bar.open #sum{max-height:34vh;overflow:auto;margin-bottom:8px}
+#sum div{display:flex;justify-content:space-between;padding:2px 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tot{cursor:pointer;flex:1}
+.tot small{display:block;font-size:12px;opacity:.8}
+.tot strong{font-size:22px;color:#FFD9A0}
+#submit{background:var(--orange);color:#fff;border:0;border-radius:999px;padding:12px 24px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;letter-spacing:.1em}
+#submit:disabled{opacity:.6}
+.submit2{display:block;width:100%;background:var(--orange);color:#fff;border:0;border-radius:999px;padding:14px;font:inherit;font-size:17px;font-weight:700;letter-spacing:.2em;cursor:pointer;margin-top:8px}
+#done{position:fixed;inset:0;z-index:50;background:rgba(75,46,30,.6);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px}
+#done.show{display:flex}
+.ticket{background:var(--card);width:100%;max-width:420px;border-radius:14px;padding:24px 20px;border-top:8px solid var(--orange)}
+.ticket h3{text-align:center;font-size:24px;letter-spacing:.2em}
+.ticket .no{text-align:center;color:var(--brown2);font-size:13px;margin-bottom:12px}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:10px 0;padding:10px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.ticket dt{color:var(--brown2)}
+.ticket .items div{display:flex;justify-content:space-between;font-size:14.5px;padding:2px 0}
+.ticket .total{display:flex;justify-content:space-between;font-size:20px;font-weight:700;margin-top:10px;padding-top:10px;border-top:2px solid var(--brown)}
+.ticket .tip{margin-top:14px;background:var(--soft);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.ticket button{margin-top:12px;width:100%;background:none;border:1.5px solid var(--brown);border-radius:999px;padding:9px;font:inherit;color:var(--brown);cursor:pointer}
+@media(prefers-reduced-motion:reduce){#sum{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>純米磨製 / 包餡湯圓 / 五行小湯圓</h1>
+  <p>純素・無豬油・100%純糯米磨製<br>口感軟Q，放冷也不會變硬</p>
+  <span class="seal">非糯米粉製作</span>
+</header>
+
+<section>
+  <h2>選購商品</h2>
+  <p class="intro">點 ＋ 加入數量，下方會即時計算總金額。</p>
+  <div id="menu"></div>
+</section>
+
+<section>
+  <h2>訂購人資料</h2>
+  <div class="field"><label>訂購人姓名 <b>*</b></label><input id="name" autocomplete="name" placeholder="請填寫真實姓名"></div>
+  <div class="field"><label>聯絡電話 <b>*</b></label><input id="contact" type="tel" inputmode="tel" autocomplete="tel" placeholder="方便聯繫核對訂單"></div>
+  <div class="field"><label>取貨 / 配送方式 <b>*</b></label>
+    <select id="ship">
+      <option value="">請選擇</option>
+      <option value="self">現場自取</option>
+      <option value="home">冷凍宅配（運費 290 元）</option>
+    </select>
+  </div>
+  <div class="field" id="addrBox"><label>宅配地址 <b>*</b></label><textarea id="addr" rows="2" autocomplete="street-address" placeholder="請填寫完整收件地址（含郵遞區號）"></textarea>
+    <p class="note">冷凍宅配運費 290 元已自動計入下方總金額。</p></div>
+  <div class="field"><label>預計取貨／到貨日期 <b>*</b></label>
+    <p class="intro" style="margin-bottom:8px">營業日中午12:00~晚上9:00都能取貨，每週三店休。宅配訂單為了能在冬至前順利送達，12/16為最後接單日。</p>
+    <input id="pdate" type="date"></div>
+  <div class="field"><label>備註（選填）</label><textarea id="memo" rows="2" placeholder="例如：希望到貨時段、自取預計時間等"></textarea></div>
+  <button type="button" id="submit2" class="submit2">送出訂單</button>
+</section>
+
+<div id="bar"><div class="in">
+  <div id="sum"></div>
+  <div class="top">
+    <div class="tot" id="toggle"><small id="cnt">尚未選購（點此展開明細）</small>目前總金額 <strong id="total">$0</strong></div>
+    <button id="submit">送出訂單</button>
+  </div>
+</div></div>
+
+<div id="done"><div class="ticket" id="ticket"></div></div>
+
+<script>
+/* ========== 設定區：請改成你自己的 Google 表單資料 ========== */
+const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSd55wjJ93HPEopfnjwaeVyDp6RFlXZTeojsD4jUnr-IrmIprg/formResponse";
+const ENTRY = {
+  name:    "entry.270083943",   // 訂購人姓名
+  contact: "entry.1315401889",  // 聯絡電話
+  ship:    "entry.332792247",   // 取貨/配送方式
+  detail:  "entry.479555044",   // 訂單明細
+  total:   "entry.1872825879",  // 總金額
+  addr:    "entry.1420546640",  // 宅配地址（表單請設為「非必填」）
+  memo:    "entry.1559268591",  // 備註（表單請設為「非必填」）
+  date:    "entry.1737850874"   // 取貨日期（表單題型請用「簡答」）
+};
+const SHIPPING_FEE = 290;
+const CLOSED_WEEKDAY = 3;                 // 固定店休日：0=週日、1=週一 … 3=週三
+const DELIVERY_LAST_ORDER = "2026-12-16"; // 宅配最後接單日（含當天），過了這天選宅配送出時會再次詢問客人
+
+// 每個商品各自一欄：把表單中對應商品那一題的 entry 代碼填在引號內（留空 = 不送出該商品欄位）
+const ITEM_ENTRY = {
+  a1:"entry.1400549217",  // 花生包餡湯圓
+  a2:"entry.1488803146",  // 芝麻包餡湯圓
+  b1:"entry.2140373844",  // 全白小湯圓
+  b2:"entry.1860517356",  // 紅白小湯圓
+  b3:"entry.1739888473",  // 全紅小湯圓
+  b4:"entry.1701987080",  // 彩色小湯圓
+  c1:"entry.950594556",   // 純紫米粥
+  c2:"entry.2122739893",  // 紅豆紫米粥
+  d1:"entry.1820672647",  // 芋頭圓
+  d2:"entry.1687743272",  // 地瓜圓
+  d3:"entry.1076549517",  // 芋地瓜綜合圓
+  e1:"entry.1305858298",  // 桂花蜜 小罐 220ml（表單題目：桂花蜜小罐）
+  e2:"entry.1093791794",  // 桂花蜜 大罐 420ml（表單題目：桂花蜜大罐）
+  f1:"entry.1551015166"   // 奶酥厚片
+};
+/* ============================================================ */
+
+const MENU = [
+  {t:"包餡湯圓", img:"images/filled.jpg", spec:"10 粒盒裝，每盒單一口味", d:"純素，無豬油。湯圓使用台灣產二年以上糯米磨製，口感軟Q，放冷也不會變硬。", items:[
+    {id:"a1",n:"花生包餡湯圓",u:"盒",p:130},{id:"a2",n:"芝麻包餡湯圓",u:"盒",p:130}]},
+  {t:"小湯圓", img:"images/small.jpg", spec:"600g／包", d:"純素，無豬油。湯圓使用台灣產二年以上糯米磨製，口感軟Q，放冷也不會變硬。彩色小湯圓共六種顏色：白(原味)、紅(甜菜根)、黃(南瓜)、紫(紫薯)、綠(抹茶)、灰(黑米)。", items:[
+    {id:"b1",n:"全白小湯圓",u:"包",p:90},{id:"b2",n:"紅白小湯圓",u:"包",p:100},
+    {id:"b3",n:"全紅小湯圓",u:"包",p:110},{id:"b4",n:"彩色小湯圓",u:"包",p:150}]},
+  {t:"紫米粥", img:"images/purple-rice.jpg", spec:"一組 5 包入", d:"甜度微甜，可依喜好加入椰奶、鮮奶、抹茶，變化不同風味。", items:[
+    {id:"c1",n:"純紫米粥",u:"組",p:320},{id:"c2",n:"紅豆紫米粥",u:"組",p:320}]},
+  {t:"芋／地瓜圓", img:"images/taro-sweetpotato.jpg", spec:"600g／包", d:"純素", items:[
+    {id:"d1",n:"芋頭圓",u:"包",p:120},{id:"d2",n:"地瓜圓",u:"包",p:120},{id:"d3",n:"芋地瓜綜合圓",u:"包",p:120}]},
+  {t:"桂花蜜", img:"images/osmanthus.jpg", spec:"冰糖、砂糖熬製", d:"人工挑除雜質後製作，開封後冷藏／冷凍都不易結凍，室溫回溫快。小罐約可煮 3 人份湯底，大罐約 5～6 人份。", items:[
+    {id:"e1",n:"桂花蜜 小罐 220ml",u:"罐",p:130},{id:"e2",n:"桂花蜜 大罐 420ml",u:"罐",p:200}]},
+  {t:"奶酥厚片真空包", img:"images/toast.jpg", spec:"80 元／片", d:"含乳製品，對乳製品過敏者不適合食用。", items:[
+    {id:"f1",n:"奶酥厚片",u:"片",p:80}]}
+];
+const qty = {};
+const $ = id => document.getElementById(id);
+const money = n => "$" + n.toLocaleString();
+
+// 建立商品清單
+$("menu").innerHTML = MENU.map(c => `
+  <div class="cat">${c.img ? `<img src="${c.img}" alt="${c.t}" loading="lazy" onerror="this.remove()">` : ""}<h2>${c.t}</h2><div class="spec">${c.spec}</div><p class="intro">${c.d}</p>
+  ${c.items.map(i => `
+    <div class="row" id="r-${i.id}">
+      <div class="name">${i.n}<small class="price">${money(i.p)} ／${i.u}</small></div>
+      <div class="step"><button data-id="${i.id}" data-d="-1" aria-label="減少">−</button>
+      <span id="q-${i.id}">0</span>
+      <button data-id="${i.id}" data-d="1" aria-label="增加">+</button></div>
+    </div>`).join("")}
+  </div>`).join("");
+
+const ALL = MENU.flatMap(c => c.items);
+$("menu").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  const id = b.dataset.id;
+  qty[id] = Math.max(0, (qty[id]||0) + +b.dataset.d);
+  $("q-"+id).textContent = qty[id];
+  $("r-"+id).classList.toggle("on", qty[id] > 0);
+  render();
+});
+
+function lines(){ return ALL.filter(i => qty[i.id] > 0).map(i => ({...i, q:qty[i.id], s:qty[i.id]*i.p})); }
+function calc(){
+  const L = lines(), sub = L.reduce((a,l)=>a+l.s,0);
+  const fee = ($("ship").value === "home" && sub > 0) ? SHIPPING_FEE : 0;
+  return {L, sub, fee, total: sub + fee};
+}
+function render(){
+  const {L, fee, total} = calc();
+  $("total").textContent = money(total);
+  const n = L.reduce((a,l)=>a+l.q,0);
+  $("cnt").textContent = n ? `已選 ${n} 件（點此展開明細）` : "尚未選購（點此展開明細）";
+  $("sum").innerHTML = L.map(l=>`<div><span>${l.n} ×${l.q}</span><span>${money(l.s)}</span></div>`).join("")
+    + (fee ? `<div><span>冷凍宅配運費</span><span>${money(fee)}</span></div>` : "")
+    || "";
+  if(!L.length) $("sum").innerHTML = "<div>尚未選購任何商品</div>";
+}
+$("toggle").onclick = () => $("bar").classList.toggle("open");
+// 表單最下方的送出按鈕，與下方固定列的按鈕作用相同（避免固定列的按鈕被外部浮動元件擋住）
+$("submit2").onclick = () => $("submit").click();
+$("ship").onchange = () => {
+  const isHome = $("ship").value === "home";
+  $("addrBox").style.display = isHome ? "block" : "none";
+  if(!isHome) $("addr").classList.remove("err");
+  render();
+};
+render();
+
+function fail(el, msg){ el.classList.add("err"); el.scrollIntoView({behavior:"smooth",block:"center"}); el.focus(); alert(msg); }
+// 日期選擇器：不能選今天以前的日期（以手機本地時間為準）
+(() => {
+  const d = new Date(), pad = n => String(n).padStart(2,"0");
+  $("pdate").min = d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate());
+})();
+["name","contact","ship","addr","pdate"].forEach(id => $(id).addEventListener("input", e => e.target.classList.remove("err")));
+
+// 產生台灣本地時間訂單編號（例：T2611262113）
+function getLocalOrderNo(){
+  const d = new Date(), pad = n => String(n).padStart(2,"0");
+  return "T" + String(d.getFullYear()).slice(2) + pad(d.getMonth()+1) + pad(d.getDate()) + pad(d.getHours()) + pad(d.getMinutes());
+}
+
+$("submit").onclick = async () => {
+  const {L, fee, total} = calc();
+  if(!L.length) return alert("請先選擇商品數量");
+  if(!$("name").value.trim()) return fail($("name"), "請填寫訂購人姓名");
+  if(!$("contact").value.trim()) return fail($("contact"), "請填寫聯絡電話");
+  if(!$("ship").value) return fail($("ship"), "請選擇取貨／配送方式");
+  const home = $("ship").value === "home";
+  if(home && !$("addr").value.trim()) return fail($("addr"), "選擇冷凍宅配，請填寫宅配地址");
+  if(!$("pdate").value) return fail($("pdate"), "請選擇預計取貨／到貨日期");
+  // 現場自取：週三固定店休
+  if(!home){
+    const [py, pm, pd] = $("pdate").value.split("-").map(Number);
+    if(new Date(py, pm-1, pd).getDay() === CLOSED_WEEKDAY)
+      return fail($("pdate"), "週三是固定店休日，請改選其他日期取貨。");
+  }
+  // 冷凍宅配：過了最後接單日，送出前再次確認客人是否仍要訂購（以手機本地日期為準）
+  if(home){
+    const now = new Date(), pad = n => String(n).padStart(2,"0");
+    const today = now.getFullYear() + "-" + pad(now.getMonth()+1) + "-" + pad(now.getDate());
+    if(today > DELIVERY_LAST_ORDER && !confirm("目前已無法確保冬至前送達，確定仍要訂購嗎?")) return;
+  }
+
+  const shipText = home ? `冷凍宅配（運費${SHIPPING_FEE}元）` : "現場自取";
+  const addrText = home ? $("addr").value.trim() : "";
+  const memoText = $("memo").value.trim();
+  const dateText = $("pdate").value; // 格式 2026-11-29，方便在試算表篩選
+  const detail = L.map(l=>`${l.n} ×${l.q}${l.u}＝${l.s}元`).join("\n")
+    + (fee ? `\n冷凍宅配運費＝${fee}元` : "");
+
+  const custName = $("name").value.trim();
+  const custContact = $("contact").value.trim();
+  const orderNo = getLocalOrderNo();
+  const btn = $("submit"); btn.disabled = true; btn.textContent = "送出中…";
+
+  const fd = new FormData();
+  fd.append(ENTRY.name, custName);
+  fd.append(ENTRY.contact, custContact);
+  fd.append(ENTRY.ship, shipText);
+  fd.append(ENTRY.detail, `訂單編號 ${orderNo}\n` + detail + ((!ENTRY.memo && memoText) ? `\n備註：${memoText}` : ""));
+  fd.append(ENTRY.total, total);
+  fd.append(ENTRY.addr, addrText);
+  if(ENTRY.memo) fd.append(ENTRY.memo, memoText);
+  fd.append(ENTRY.date, dateText);
+  // 每個商品各一欄：只送有訂購的品項，數量為純數字
+  L.forEach(l => { if(ITEM_ENTRY[l.id]) fd.append(ITEM_ENTRY[l.id], l.q); });
+
+  try{
+    // Google 表單不回傳 CORS 標頭，使用 no-cors 送出（看不到回應內容，沒丟錯即視為成功）
+    await fetch(FORM_URL, {method:"POST", mode:"no-cors", body:fd});
+  }catch(err){
+    btn.disabled = false; btn.textContent = "送出訂單";
+    return alert("網路異常，訂單尚未送出，請檢查連線後再試一次。");
+  }
+  showDone({orderNo, custName, custContact, L, fee, total, shipText, addr:addrText, memo:memoText, date:dateText});
+  // 送出成功後重置數量，避免誤觸重複下單
+  Object.keys(qty).forEach(k => {
+    qty[k] = 0;
+    $("q-"+k).textContent = "0";
+    $("r-"+k).classList.remove("on");
+  });
+  $("bar").classList.remove("open");
+  render();
+  btn.disabled = false; btn.textContent = "送出訂單";
+};
+
+function showDone(o){
+  const t = new Date().toLocaleString("zh-TW",{hour12:false});
+  $("ticket").innerHTML = `
+    <h3>訂單已成立</h3><div class="no">訂單編號 ${o.orderNo}｜${t}</div>
+    <dl><dt>訂購人</dt><dd>${esc(o.custName)}</dd>
+        <dt>聯絡電話</dt><dd>${esc(o.custContact)}</dd>
+        <dt>取貨方式</dt><dd>${esc(o.shipText)}</dd>
+        <dt>取貨日期</dt><dd>${esc(o.date)}</dd>
+        ${o.addr?`<dt>配送地址</dt><dd>${esc(o.addr)}</dd>`:""}
+        ${o.memo?`<dt>備註</dt><dd>${esc(o.memo)}</dd>`:""}</dl>
+    <div class="items">${o.L.map(l=>`<div><span>${l.n} ×${l.q}</span><span>${money(l.s)}</span></div>`).join("")}
+      ${o.fee?`<div><span>冷凍宅配運費</span><span>${money(o.fee)}</span></div>`:""}</div>
+    <div class="total"><span>總金額</span><span>${money(o.total)}</span></div>
+    <div class="tip">📸 <b>請截圖本畫面</b>，私訊回傳至老喬冰菓室FB或IG帳號，我們會再和您回覆確認是否正確無誤，希望大家都能有一個溫暖又繽紛的冬至佳節~</div>
+    <button onclick="location.reload()">完成，回到首頁</button>`;
+  $("done").classList.add("show"); $("done").scrollTop = 0;
+}
+function esc(s){ return s.replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+</script>
+</body>
+</html>
